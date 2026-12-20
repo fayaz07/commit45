@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title · Commit45</title>
+  <meta name="description" content="$description">
+  <link rel="icon" href="${base}assets/mark.svg">
+  <link rel="preload" as="font" href="${base}assets/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${base}assets/style.css">
+  <script src="${base}assets/app.js" defer></script>
+</head>
+<body data-day="$day" data-checks="$checks_attr">
+$icons
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="${base}index.html" aria-label="Commit45 home"><img src="${base}assets/mark.svg" width="34" height="34" alt="">Commit45</a>
+    <nav id="nav" aria-label="Main">
+      <a href="${home}#overview">Overview</a>
+      <a href="${home}#why">Why this plan</a>
+      <a href="${home}#roadmap">Roadmap</a>
+      <a href="${home}#faq">FAQ</a>
+    </nav>
+    <button class="progress-btn" aria-haspopup="dialog" data-progress><span class="ring"></span> My progress $chevron</button>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Navigation menu">$menu</button>
+  </div>
+</header>
+<div id="warning" role="alert" hidden>Browser storage is unavailable. Export your progress before leaving this page.</div>
+<noscript>Enable JavaScript to save progress and notes on this device.</noscript>
+<main id="main">$body</main>
+<footer><div class="wrap"><a class="brand" href="${home}#overview"><img src="${base}assets/mark.svg" width="26" height="26" alt="">Commit45</a>
+<span>From Hello World to Production</span><a href="${home}#roadmap">View roadmap $arrow</a></div></footer>
+<dialog id="progress" aria-labelledby="progress-title">
+  <div class="dialog-head"><h2 id="progress-title">My progress</h2><button aria-label="Close" id="close">$close</button></div>
+  <div class="score"><b data-total>0 of 45 days</b><span id="percent">0%</span></div>
+  <progress max="45" value="0" aria-label="Days complete"></progress>
+  <div id="breakdown">$phases</div>
+  <div class="practice-score" id="solved-total" data-main="$problemIds" data-bonus="$bonusIds"></div>
+  <a class="primary resume" href="${base}days/01.html"><span>Start Day 1</span> $arrow</a>
+  <details class="recap"><summary>Social post $plus</summary>$recap</details>
+  <p>Checks and notes stay in this browser. Export a backup before clearing site data or switching devices.</p>
+  <div class="backup"><button id="export">Export progress</button><button id="import">Import backup</button></div>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+  <div id="feedback" role="status"></div>
+</dialog>
+</body>
+</html>
