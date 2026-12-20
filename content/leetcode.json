@@ -1,0 +1,443 @@
+[
+  {
+    "day": 1,
+    "problem": {
+      "id": 1,
+      "title": "Two Sum",
+      "slug": "two-sum",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 2,
+    "problem": {
+      "id": 125,
+      "title": "Valid Palindrome",
+      "slug": "valid-palindrome",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 3,
+    "problem": {
+      "id": 217,
+      "title": "Contains Duplicate",
+      "slug": "contains-duplicate",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 4,
+    "problem": {
+      "id": 20,
+      "title": "Valid Parentheses",
+      "slug": "valid-parentheses",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 5,
+    "problem": {
+      "id": 88,
+      "title": "Merge Sorted Array",
+      "slug": "merge-sorted-array",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 6,
+    "problem": {
+      "id": 1480,
+      "title": "Running Sum of 1d Array",
+      "slug": "running-sum-of-1d-array",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 7,
+    "problem": {
+      "id": 278,
+      "title": "First Bad Version",
+      "slug": "first-bad-version",
+      "difficulty": "Easy"
+    },
+    "bonus": {
+      "id": 42,
+      "title": "Trapping Rain Water",
+      "slug": "trapping-rain-water",
+      "difficulty": "Hard"
+    }
+  },
+  {
+    "day": 8,
+    "problem": {
+      "id": 242,
+      "title": "Valid Anagram",
+      "slug": "valid-anagram",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 9,
+    "problem": {
+      "id": 26,
+      "title": "Remove Duplicates from Sorted Array",
+      "slug": "remove-duplicates-from-sorted-array",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 10,
+    "problem": {
+      "id": 704,
+      "title": "Binary Search",
+      "slug": "binary-search",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 11,
+    "problem": {
+      "id": 268,
+      "title": "Missing Number",
+      "slug": "missing-number",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 12,
+    "problem": {
+      "id": 2224,
+      "title": "Minimum Number of Operations to Convert Time",
+      "slug": "minimum-number-of-operations-to-convert-time",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 13,
+    "problem": {
+      "id": 724,
+      "title": "Find Pivot Index",
+      "slug": "find-pivot-index",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 14,
+    "problem": {
+      "id": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "slug": "best-time-to-buy-and-sell-stock",
+      "difficulty": "Easy"
+    },
+    "bonus": {
+      "id": 76,
+      "title": "Minimum Window Substring",
+      "slug": "minimum-window-substring",
+      "difficulty": "Hard"
+    }
+  },
+  {
+    "day": 15,
+    "problem": {
+      "id": 283,
+      "title": "Move Zeroes",
+      "slug": "move-zeroes",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 16,
+    "problem": {
+      "id": 49,
+      "title": "Group Anagrams",
+      "slug": "group-anagrams",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 17,
+    "problem": {
+      "id": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "slug": "longest-substring-without-repeating-characters",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 18,
+    "problem": {
+      "id": 205,
+      "title": "Isomorphic Strings",
+      "slug": "isomorphic-strings",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 19,
+    "problem": {
+      "id": 933,
+      "title": "Number of Recent Calls",
+      "slug": "number-of-recent-calls",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 20,
+    "problem": {
+      "id": 146,
+      "title": "LRU Cache",
+      "slug": "lru-cache",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 21,
+    "problem": {
+      "id": 349,
+      "title": "Intersection of Two Arrays",
+      "slug": "intersection-of-two-arrays",
+      "difficulty": "Easy"
+    },
+    "bonus": {
+      "id": 23,
+      "title": "Merge k Sorted Lists",
+      "slug": "merge-k-sorted-lists",
+      "difficulty": "Hard"
+    }
+  },
+  {
+    "day": 22,
+    "problem": {
+      "id": 207,
+      "title": "Course Schedule",
+      "slug": "course-schedule",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 23,
+    "problem": {
+      "id": 729,
+      "title": "My Calendar I",
+      "slug": "my-calendar-i",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 24,
+    "problem": {
+      "id": 232,
+      "title": "Implement Queue using Stacks",
+      "slug": "implement-queue-using-stacks",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 25,
+    "problem": {
+      "id": 981,
+      "title": "Time Based Key-Value Store",
+      "slug": "time-based-key-value-store",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 26,
+    "problem": {
+      "id": 287,
+      "title": "Find the Duplicate Number",
+      "slug": "find-the-duplicate-number",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 27,
+    "problem": {
+      "id": 347,
+      "title": "Top K Frequent Elements",
+      "slug": "top-k-frequent-elements",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 28,
+    "problem": {
+      "id": 442,
+      "title": "Find All Duplicates in an Array",
+      "slug": "find-all-duplicates-in-an-array",
+      "difficulty": "Medium"
+    },
+    "bonus": {
+      "id": 295,
+      "title": "Find Median from Data Stream",
+      "slug": "find-median-from-data-stream",
+      "difficulty": "Hard"
+    }
+  },
+  {
+    "day": 29,
+    "problem": {
+      "id": 383,
+      "title": "Ransom Note",
+      "slug": "ransom-note",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 30,
+    "problem": {
+      "id": 71,
+      "title": "Simplify Path",
+      "slug": "simplify-path",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 31,
+    "problem": {
+      "id": 155,
+      "title": "Min Stack",
+      "slug": "min-stack",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 32,
+    "problem": {
+      "id": 739,
+      "title": "Daily Temperatures",
+      "slug": "daily-temperatures",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 33,
+    "problem": {
+      "id": 165,
+      "title": "Compare Version Numbers",
+      "slug": "compare-version-numbers",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 34,
+    "problem": {
+      "id": 215,
+      "title": "Kth Largest Element in an Array",
+      "slug": "kth-largest-element-in-an-array",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 35,
+    "problem": {
+      "id": 33,
+      "title": "Search in Rotated Sorted Array",
+      "slug": "search-in-rotated-sorted-array",
+      "difficulty": "Medium"
+    },
+    "bonus": {
+      "id": 239,
+      "title": "Sliding Window Maximum",
+      "slug": "sliding-window-maximum",
+      "difficulty": "Hard"
+    }
+  },
+  {
+    "day": 36,
+    "problem": {
+      "id": 994,
+      "title": "Rotting Oranges",
+      "slug": "rotting-oranges",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 37,
+    "problem": {
+      "id": 210,
+      "title": "Course Schedule II",
+      "slug": "course-schedule-ii",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 38,
+    "problem": {
+      "id": 75,
+      "title": "Sort Colors",
+      "slug": "sort-colors",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 39,
+    "problem": {
+      "id": 141,
+      "title": "Linked List Cycle",
+      "slug": "linked-list-cycle",
+      "difficulty": "Easy"
+    }
+  },
+  {
+    "day": 40,
+    "problem": {
+      "id": 394,
+      "title": "Decode String",
+      "slug": "decode-string",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 41,
+    "problem": {
+      "id": 56,
+      "title": "Merge Intervals",
+      "slug": "merge-intervals",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 42,
+    "problem": {
+      "id": 57,
+      "title": "Insert Interval",
+      "slug": "insert-interval",
+      "difficulty": "Medium"
+    },
+    "bonus": {
+      "id": 84,
+      "title": "Largest Rectangle in Histogram",
+      "slug": "largest-rectangle-in-histogram",
+      "difficulty": "Hard"
+    }
+  },
+  {
+    "day": 43,
+    "problem": {
+      "id": 435,
+      "title": "Non-overlapping Intervals",
+      "slug": "non-overlapping-intervals",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 44,
+    "problem": {
+      "id": 200,
+      "title": "Number of Islands",
+      "slug": "number-of-islands",
+      "difficulty": "Medium"
+    }
+  },
+  {
+    "day": 45,
+    "problem": {
+      "id": 355,
+      "title": "Design Twitter",
+      "slug": "design-twitter",
+      "difficulty": "Medium"
+    }
+  }
+]
