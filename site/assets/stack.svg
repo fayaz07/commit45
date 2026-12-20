@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 560" fill="none">
+<defs>
+  <linearGradient id="blue" x1="0" y1="0" x2=".85" y2="1">
+    <stop stop-color="#9fd9ff"/><stop offset=".36" stop-color="#508fff"/><stop offset=".72" stop-color="#235bff"/><stop offset="1" stop-color="#153aff"/>
+  </linearGradient>
+  <linearGradient id="edge">
+    <stop stop-color="#497aff"/><stop offset=".05" stop-color="#235cff"/><stop offset=".44" stop-color="#0f45fc"/><stop offset=".496" stop-color="#457cff"/><stop offset=".515" stop-color="#2051fd"/><stop offset=".6" stop-color="#002cd7"/><stop offset=".95" stop-color="#0733df"/><stop offset="1" stop-color="#608cff"/>
+  </linearGradient>
+  <linearGradient id="ice" x2=".8" y2="1">
+    <stop stop-color="#d2edff"/><stop offset=".4" stop-color="#a9cfff"/><stop offset=".7" stop-color="#e4f4ff"/><stop offset="1" stop-color="#f5fdff"/>
+  </linearGradient>
+  <linearGradient id="glass">
+    <stop stop-color="#89b3ff"/><stop offset=".016" stop-color="#e5f7ff"/><stop offset=".08" stop-color="#a9ceff"/><stop offset=".36" stop-color="#d2ebff"/><stop offset=".46" stop-color="#a1c4ff"/><stop offset=".49" stop-color="#e0f5ff"/><stop offset=".5" stop-color="white"/><stop offset=".54" stop-color="#81a7ff"/><stop offset=".83" stop-color="#5391ff"/><stop offset=".98" stop-color="#9ed0ff"/><stop offset="1" stop-color="white"/>
+  </linearGradient>
+  <radialGradient id="fade"><stop offset=".24" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="mask"><ellipse cx="330" cy="280" rx="329" ry="280" fill="url(#fade)"/></mask>
+  <pattern id="grid" width="72" height="40" patternUnits="userSpaceOnUse">
+    <path stroke="#84afff" stroke-width=".8" d="M0 0L72 40M72 0L0 40"/><circle cx="36" cy="20" r="1.5" fill="#638dff"/>
+  </pattern>
+  <filter id="shadow" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+  <path id="tile" d="M-170 -10L-18 -94Q0 -104 18 -94L170 -10Q188 0 170 10L18 94Q0 104 -18 94L-170 10Q-188 0 -170 -10Z"/>
+  <path id="side" d="M-179 0L0 20 179 0V30Q179 35 170 40L18 124Q0 134 -18 124L-170 40Q-179 35 -179 30Z"/>
+  <path id="rim" d="M-179 0Q-179 5 -170 10L-18 94Q0 104 18 94L170 10Q179 5 179 0"/>
+  <g id="plate">
+    <use xlink:href="#side" fill="url(#glass)" stroke="#7ba9ff"/>
+    <use xlink:href="#rim" y="27" stroke="white" opacity=".86"/>
+    <use xlink:href="#rim" y="23" stroke="#588cff" opacity=".55"/>
+    <use xlink:href="#tile" fill="url(#ice)" stroke="#8cb6ff" stroke-width="2"/>
+    <use xlink:href="#tile" transform="scale(.99)" stroke="white" stroke-width="2"/>
+    <use xlink:href="#tile" transform="scale(.9)" stroke="#689fff"/>
+    <use xlink:href="#tile" transform="scale(.88)" stroke="white" stroke-width="1.8"/>
+    <use xlink:href="#rim" y="2" stroke="white" stroke-width="2"/>
+  </g>
+  <g id="node"><circle r="8" fill="#a5c7ff" fill-opacity=".37"/><circle r="4.1" fill="#366dfb" stroke="white" stroke-width="1.5"/></g>
+  <g id="port"><rect x="0" y="0" width="7" height="8" rx="2" fill="#214bd8"/><rect x="1" y="1" width="5" height="6" rx="1.4" fill="#f6ffff"/></g>
+  <g id="ports" transform="matrix(1 -.55 0 1 99 61)"><use xlink:href="#port"/><use xlink:href="#port" x="12"/><use xlink:href="#port" x="24"/><use xlink:href="#port" x="36"/><use xlink:href="#port" x="48"/></g>
+  <g id="lines" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-135 0h37l18 18h46M-105 24h25l10 10h50M-82 54h31l24 -24M-56 75l16 -16h19l23 -23M-130 -11h45l15 15h53M-102 -25h27l14 14h20M-44 84h21l37 -37"/>
+    <g fill="#427dff" stroke="white"><circle cx="-135" r="4"/><circle cx="-105" cy="24" r="4"/><circle cx="-82" cy="54" r="4"/><circle cx="-56" cy="75" r="4"/><circle cx="-44" cy="84" r="4"/><circle cx="-130" cy="-11" r="4"/></g>
+  </g>
+  <path id="code" d="M-48 -31L-85 0 -48 31 M21 -49L-21 49 M48 -31L85 0 48 31" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+</defs>
+<g mask="url(#mask)"><rect width="660" height="560" fill="url(#grid)" opacity=".46"/></g>
+<g stroke="#699cff" stroke-width="1.2">
+  <path d="M26 237l77 43v47l79 44M636 245l-80 44v42l-70 39M275 180L131 100v-34M423 162l104 -58v-35M213 420l-73 40v39M400 421l122 68v31" opacity=".68"/>
+  <path d="M75 185l111 62M592 187l-82 46M137 142v240M524 137v242M330 30v497M196 105l132 -73 130 72M195 444l135 75 134 -74" stroke-dasharray="4 5" opacity=".8"/>
+  <path d="M89 393l94 -52M460 369l112 62M505 302l104 58M160 270l-111 62M525 212l69 -39v-39"/>
+</g>
+<g fill="#3f79ff">
+  <circle cx="137" cy="142" r="3"/><circle cx="524" cy="137" r="3"/><circle cx="131" cy="66" r="3"/><circle cx="140" cy="499" r="3"/><circle cx="522" cy="520" r="3"/><circle cx="49" cy="332" r="3"/><circle cx="594" cy="134" r="3"/><circle cx="26" cy="237" r="2.5"/>
+</g>
+<use xlink:href="#node" x="75" y="185"/><use xlink:href="#node" x="103" y="327"/><use xlink:href="#node" x="527" y="69"/><use xlink:href="#node" x="556" y="289"/><use xlink:href="#node" x="572" y="431"/><use xlink:href="#node" x="330" y="519"/>
+<g transform="translate(330 371)">
+  <use xlink:href="#tile" y="49" fill="#4276fd" opacity=".34" filter="url(#shadow)"/>
+  <use xlink:href="#side" y="6" fill="url(#edge)"/>
+  <use xlink:href="#plate"/>
+  <use xlink:href="#ports"/>
+  <g transform="matrix(1 .55 0 1 -150 39)"><rect width="64" height="7" rx="3.5" fill="#477afc"/><rect x="2" y="1" width="46" height="4" rx="2" fill="#eefaff"/></g>
+  <use xlink:href="#tile" transform="scale(.76)" fill="#487eff" stroke="#609fff" stroke-width="6"/>
+  <use xlink:href="#tile" transform="scale(.67)" stroke="#bcffff" stroke-width="4"/>
+  <use xlink:href="#tile" transform="translate(0 -12) scale(.79)" fill="#002bed" filter="url(#shadow)" opacity=".7"/>
+</g>
+<g transform="translate(330 257)">
+  <use xlink:href="#plate"/>
+  <use xlink:href="#ports"/>
+  <g transform="matrix(1 .55 0 1 -146 40)" stroke="#4276ff" stroke-width="3">
+    <path d="M0 0v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7m6 -7v7"/>
+  </g>
+  <g transform="scale(1 .56)" stroke="#5c93ff" stroke-width="2">
+    <use xlink:href="#lines"/><use xlink:href="#lines" transform="scale(-1 1)"/>
+    <use xlink:href="#lines" transform="rotate(90)"/><use xlink:href="#lines" transform="rotate(-90)"/>
+  </g>
+  <use xlink:href="#tile" transform="translate(0 -12) scale(.77)" fill="#1d59f7" filter="url(#shadow)" opacity=".65"/>
+  <use xlink:href="#tile" transform="scale(.36)" fill="url(#blue)" stroke="#d9edff" stroke-width="7"/>
+</g>
+<g transform="translate(330 140)">
+  <use xlink:href="#side" fill="url(#edge)" stroke="#1847f6"/>
+  <use xlink:href="#rim" y="27" stroke="#94d5ff" opacity=".76"/>
+  <use xlink:href="#rim" y="20" stroke="#1a43ed"/>
+  <use xlink:href="#rim" y="17" stroke="#61afff" stroke-width="1.4"/>
+  <use xlink:href="#tile" fill="url(#blue)" stroke="#4681ff" stroke-width="1.5"/>
+  <use xlink:href="#tile" transform="scale(.988)" stroke="#b6e2ff" stroke-width="2"/>
+  <use xlink:href="#tile" transform="scale(.934)" stroke="#cbf0ff" stroke-opacity=".35"/>
+  <use xlink:href="#rim" y="2" stroke="#9adcff" stroke-width="2"/>
+  <g transform="matrix(.91 -.5 .88 .55 0 6)"><use xlink:href="#code" stroke="#0c40cb"/></g>
+  <g transform="matrix(.91 -.5 .88 .55 0 3)"><use xlink:href="#code" stroke="#adcfff"/></g>
+  <g transform="matrix(.91 -.5 .88 .55 0 -2)"><use xlink:href="#code" stroke="white"/></g>
+</g>
+</svg>
