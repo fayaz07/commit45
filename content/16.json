@@ -1,0 +1,27 @@
+{
+  "title": "The Booking Flow UI, in Two Languages",
+  "goal": "a customer books a slot in the browser, in English and one more language, and an unfinished booking survives a reload.",
+  "prerequisites": "Day 15.",
+  "learn": "forms and validation, loading and error states, accessibility basics. i18n: extracted strings, plurals, Intl formatting, right-to-left layout. Browser storage options and their limits.",
+  "build": "booking form and confirmation screen; a friendly message when the slot was just taken (409). Translate the API’s error codes in the client. Add an i18n library, a second language file, and Intl formatting for dates, times and currency. Save the form draft to browser storage and restore it on load, wrapped in try/catch because storage can be blocked. Add a Playwright end-to-end test and an axe accessibility check. Test a right-to-left pass with a pseudo-locale or an RTL language.",
+  "why_it_matters": "retrofitting i18n and accessibility later costs far more, and customers expect language and drafts to just work.",
+  "checks": [
+    "Playwright books a slot in CI in both languages",
+    "the flow works with keyboard only",
+    "axe finds no serious violations",
+    "a test or lint rule finds no hard-coded visible strings",
+    "a reload restores the draft",
+    "the layout survives RTL."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "localization teams and translation-management tools; accessibility compliance is increasingly required (⚠ Verify the rules for your target region).",
+  "prompts": {
+    "analyze": "List what in a booking flow needs localization beyond text (dates, times, plurals, currency, name order, address formats, text direction). Give one example per item for English and [second language].",
+    "solve": "Add react-i18next (or FormatJS) to this app, extract all strings, add [language] translations, format dates and prices with Intl, and persist the booking draft safely in browser storage. Show the diff in small steps.",
+    "review": "Review my UI: [paste]. Check missing translations, concatenated strings, hard-coded formats, keyboard traps, missing labels, and what happens if storage is blocked or the draft is stale."
+  },
+  "sources": "MDN on Intl and on accessibility (developer.mozilla.org); the W3C WCAG overview and W3C Internationalization guides (w3.org); the react-i18next or FormatJS docs; the Playwright docs (playwright.dev); the axe documentation from Deque.",
+  "output": "the live booking page on GitHub Pages, the Playwright report as a CI artifact, and a short screen recording.",
+  "badge": "Global Booker.",
+  "milestone": "I built a booking flow in two languages and tested it end to end."
+}

@@ -1,0 +1,24 @@
+{
+  "title": "SOLID, Repository, Dependency Injection in Go",
+  "goal": "business logic that knows nothing about HTTP or SQL.",
+  "prerequisites": "Days 10 and 11.",
+  "learn": "SOLID (single responsibility, open/closed, dependency inversion), the Repository pattern, constructor injection. Go idioms: small interfaces defined where they are used; no DI framework needed. Use a pattern only when it solves a problem you can already feel.",
+  "build": "extract use cases (CreateBooking, CancelBooking) into internal/app, depending on a BookingRepository interface with Postgres and in-memory implementations. Test the use cases with the in-memory one. Handlers only translate HTTP.",
+  "why_it_matters": "separation lets you test fast, swap infrastructure, and change one thing without touching everything.",
+  "checks": [
+    "use-case tests run without a database",
+    "API integration tests pass unchanged",
+    "grep finds no SQL outside the repository package."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "layered codebases and code reviews that reject fat handlers; Go teams debate how much abstraction is idiomatic.",
+  "prompts": {
+    "analyze": "Here are my current handler and database code [paste]. Identify the mixed responsibilities and propose the smallest interfaces that would separate them. Warn me where an abstraction would be premature.",
+    "solve": "Refactor this handler into a use case plus a repository interface defined in the consuming package, with Postgres and in-memory implementations. Do it in 3 small steps, running tests after each.",
+    "review": "Review my refactor: [paste]. Is any interface too big, any abstraction unneeded, any dependency pointing the wrong way? Suggest what to delete."
+  },
+  "sources": "Clean Architecture by Robert C. Martin; Effective Go and Go Code Review Comments (go.dev); Dave Cheney’s SOLID Go Design talk; Refactoring by Martin Fowler.",
+  "output": "docs/adr/0001-repository.md recording why you introduced the repository.",
+  "badge": "Clean Seams.",
+  "milestone": "I separated booking rules from HTTP and SQL so I could test them without a database."
+}

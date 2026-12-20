@@ -1,0 +1,24 @@
+{
+  "title": "Review, Catch-up, Bug Hunt #5",
+  "goal": "consolidate Phase 5 and fix a planted configuration bug.",
+  "prerequisites": "Days 29–34.",
+  "learn": "fail fast: validate configuration at startup so mistakes surface immediately.",
+  "build": "finish gaps; review flashcards. AI-off for 45 minutes: a provided “staging” setup returns 500s because an environment variable is missing and the error is swallowed. Use logs and traces to find it, then make the app fail fast at startup with a clear message. Finish by cloning fresh and running the full stack.",
+  "why_it_matters": "misconfiguration is among the top causes of outages, and failing loudly at start beats failing quietly later.",
+  "checks": [
+    "the app refuses to start with a clear error when config is missing (tested)",
+    "the fresh-clone run works",
+    "every Phase 5 check is green."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "config errors appear in a large share of postmortems; startup validation and config linting are common safeguards.",
+  "prompts": {
+    "analyze": "Here are logs and a trace from a failing request [paste]. Build a timeline and rank hypotheses by evidence. What single extra log line would settle it?",
+    "solve": "Add startup config validation in Go that reports all missing or invalid settings at once and exits non-zero. Include a test, and never print secret values.",
+    "review": "Review my config loading: [paste]. Are errors swallowed, are secrets ever printed, are defaults hiding mistakes?"
+  },
+  "sources": "The Twelve-Factor App (the config factor); the Google SRE Book chapter on postmortem culture; the Go blog on error handling.",
+  "output": "the fresh-clone run log and the fix commit.",
+  "badge": "Bug Hunter V.",
+  "milestone": "I made Slotbook catch a missing setting at startup and tested the failure."
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Continuous Delivery and Safe Releases",
+  "goal": "merging to main deploys automatically, and you can roll back in minutes.",
+  "prerequisites": "Days 5 and 31.",
+  "learn": "CD stages and environments; deployment strategies (rolling, blue/green, canary); feature flags; expand/contract database migrations; rollback vs roll-forward.",
+  "build": "a deploy job that runs after tests on main, with migrations as a separate step. Ship a real column rename using expand/contract across two releases. Add an environment-variable feature flag. Write the rollback procedure. Stretch: define the host with infrastructure as code (for example Terraform).",
+  "why_it_matters": "safe, frequent releases beat rare, risky ones. The skill is making change cheap and reversible.",
+  "checks": [
+    "a change goes from PR to production with no manual steps",
+    "the rename ships with no failed requests in a rehearsal",
+    "a timed rollback drill is recorded."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "release engineering, feature-flag platforms, canary analysis, and review of risky database migrations.",
+  "prompts": {
+    "analyze": "Explain why renaming a column is dangerous with rolling deploys, and lay out the expand/contract steps, saying what each app version reads and writes at each stage.",
+    "solve": "Write the CD workflow and the two-release plan for renaming [column] with no downtime, plus a feature flag and a rollback runbook. For each step, say how to verify it before moving on.",
+    "review": "Review my pipeline and runbook: [paste]. What happens if the deploy succeeds but the migration fails, or the new version is bad after migrating? Where is the point of no return?"
+  },
+  "sources": "Continuous Delivery by Humble and Farley; Martin Fowler on feature toggles and blue-green deployment (martinfowler.com); the Google SRE Workbook chapter on canarying releases; the Terraform documentation (for the stretch).",
+  "output": "deploy run logs and the timed rollback in /docs.",
+  "badge": "Release Engineer.",
+  "milestone": "I rehearsed a deployment, a database change and a timed rollback."
+}

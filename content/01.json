@@ -1,0 +1,24 @@
+{
+  "title": "Set Up, Git, Hello World",
+  "goal": "a repo with a Go program that serves a hello page, running from a clean checkout.",
+  "prerequisites": "a laptop, a GitHub account, 2–3 free hours, basic coding in any language.",
+  "learn": "what commits and branches are; what a Go module is (go mod init); what a README is for.",
+  "build": "install Git, Go, Node (LTS) and an editor. Create the monorepo (/api, /web, /android, /docs). In /api, write a main.go that serves a static hello page with net/http. Add a devcontainer or setup script and a README with a “Run it” section. Make at least 3 meaningful commits.",
+  "why_it_matters": "every later day assumes anyone can clone and run your work. A reproducible start is the first habit that separates team code from hobby code.",
+  "checks": [
+    "a fresh clone in a new folder or container, following only the README, shows the page",
+    "git log shows at least 3 meaningful commits",
+    "go vet ./... passes."
+  ],
+  "complexity": "1/5. Mostly installation and vocabulary.",
+  "in_industry": "every team has an onboarding README and a one-command setup. “Works on my machine” is the classic onboarding failure.",
+  "prompts": {
+    "analyze": "I’m starting a Go + React + Kotlin monorepo called Slotbook. List the decisions I must make on day one (folder layout, tool versions, README sections) and what goes wrong if I skip each. Ask me questions before proposing anything.",
+    "solve": "Walk me through creating this repo step by step: git init, a Go module, a minimal net/http server that serves a static page, and a README. Explain each command before I run it. My OS is [OS].",
+    "review": "Here are my README and folder tree: [paste]. Pretend you are a new teammate on a clean machine. Where would you get stuck? List missing steps, unstated assumptions and unpinned tool versions."
+  },
+  "sources": "A Tour of Go (go.dev/tour); How to Write Go Code (go.dev/doc); the Pro Git book (git-scm.com); GitHub Docs (docs.github.com).",
+  "output": "a public GitHub repo; optionally the static page on GitHub Pages.",
+  "badge": "First Commit, earned when the repo runs from a clean clone.",
+  "milestone": "I got my first Go server running from a fresh clone of Slotbook. The README was my only setup guide."
+}

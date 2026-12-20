@@ -1,0 +1,25 @@
+{
+  "title": "Android Hello World",
+  "goal": "a Kotlin + Compose app that shows the service list from your deployed API, with all text in string resources.",
+  "prerequisites": "Day 5 (a public API, or a local API reachable from the emulator); a machine that can run Android Studio.",
+  "learn": "Android project structure (Gradle, manifest, composables); emulator vs physical device; HTTPS by default; the INTERNET permission; string resources.",
+  "build": "create a Compose project in /android. Build one screen that fetches /services and shows a list with loading and error states. Keep every visible string in strings.xml. Record setup problems and fixes in TROUBLESHOOTING.md.",
+  "why_it_matters": "mobile clients behave differently from browsers (app lifecycle, flaky networks). Meeting that early shapes every later API decision.",
+  "checks": [
+    "the emulator or device shows the services",
+    "airplane mode shows an error message instead of crashing",
+    "Android lint reports no hard-coded strings",
+    "screenshots are committed."
+  ],
+  "complexity": "3/5. Android tooling is the fragile part. Emulators need hardware virtualization; a physical device with USB debugging is the fallback.",
+  "in_industry": "most consumer products ship web and mobile clients against one API. Google recommends Kotlin and Compose for new Android apps.",
+  "prompts": {
+    "analyze": "Here is my API response [paste JSON]. Propose the Android screens and states (loading, empty, error, success) for a service list, and list everything that can fail between the phone and my server.",
+    "solve": "Write a minimal Jetpack Compose app that fetches [URL]/services with OkHttp or Retrofit and shows a list. Put all text in strings.xml. Include loading and error states, and explain each file’s role.",
+    "review": "Review this Compose code: [paste]. Check threading, state handling, hard-coded strings, error handling, and anything that breaks on rotation or with no network."
+  },
+  "sources": "Android Developers, Jetpack Compose basics and Android Studio setup (developer.android.com); Kotlin documentation (kotlinlang.org); Android Developers, localize your app.",
+  "output": "screenshots in /docs; a debug APK as a GitHub Actions artifact once the Android CI job exists (Day 19).",
+  "badge": "Pocket Client.",
+  "milestone": "I built Slotbook’s first Android screen and tested what happens when the phone loses its connection."
+}

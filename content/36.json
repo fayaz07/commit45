@@ -1,0 +1,23 @@
+{
+  "title": "Incident Response Drill and Postmortem",
+  "goal": "a simulated incident handled from alert to blameless postmortem.",
+  "prerequisites": "Days 32 and 33.",
+  "learn": "severity levels; incident roles (commander, communicator); mitigate first, find the root cause second; status updates; blameless postmortems; runbooks.",
+  "build": "use a provided script to inject a failure (for example database connection exhaustion or a bad deploy). Detect it from your metrics, mitigate with a rollback or a flag, and post a status update every 15 minutes in a log as if to a customer. Write the postmortem and implement one action item.",
+  "why_it_matters": "how you behave in an incident is what customers and employers remember. Calm structure beats heroics.",
+  "checks": [
+    "the postmortem has a UTC timeline, a one-sentence root cause, the impact, and at least 3 action items with owners and dates",
+    "one action item is implemented (an alert or a test)."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "on-call rotations, incident commanders, status pages and published postmortems.",
+  "prompts": {
+    "analyze": "Here are my alerts and dashboards during the drill [paste]. What do they tell me and what don’t they? What would you check first and why? Don’t propose a fix yet.",
+    "solve": "Draft customer-facing status updates for these 3 moments of the incident [timeline]. Use only facts I have confirmed and mark anything unknown as unknown. Then outline a blameless postmortem.",
+    "review": "Review my postmortem: [paste]. Does it blame a person, confuse trigger with root cause, hide uncertainty, or list vague action items? Rewrite the weakest action item so it is testable."
+  },
+  "sources": "the Google SRE Book chapters on managing incidents and postmortem culture; PagerDuty’s open-source incident response documentation; Atlassian’s incident management handbook.",
+  "output": "a sanitized postmortem in docs/postmortems.",
+  "badge": "Incident Commander.",
+  "milestone": "I ran an incident drill, wrote the postmortem and implemented a follow-up fix."
+}

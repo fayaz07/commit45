@@ -1,0 +1,24 @@
+{
+  "title": "Release Engineering: Public Artifacts",
+  "goal": "a versioned public release with a signed Android build, a container image, Go binaries and release notes.",
+  "prerequisites": "Days 19, 30 and 31.",
+  "learn": "semantic versioning, changelogs, app signing and why keys stay out of the repo, artifact provenance, open-source licenses.",
+  "build": "a workflow triggered by a version tag. It builds and pushes the container image to a registry (for example GHCR), cross-compiles the Go binaries (GoReleaser is optional), builds a signed release APK or AAB using a keystore held in CI secrets, and publishes a GitHub Release with changelog, checksums and SBOM. Add a LICENSE. Optional: Play Store submission (⚠ Verify current requirements and fees) and provenance attestations (⚠ Verify the current GitHub feature).",
+  "why_it_matters": "a public release turns a repo into a product people can install, and proves you can ship safely.",
+  "checks": [
+    "tagging v1.0.0 produces a release with the APK, binaries, checksums and SBOM",
+    "a second machine can install the APK and pull the image",
+    "the keystore appears nowhere in git history."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "release trains, signing-key custody, and provenance requirements from security-conscious customers.",
+  "prompts": {
+    "analyze": "List what a user needs to trust a release (who built it, from what source, unmodified). Map each need to a concrete artifact or check I can publish.",
+    "solve": "Write a tag-triggered GitHub Actions workflow that builds and pushes the container image, builds a signed Android release using secrets, generates checksums and an SBOM, and creates a GitHub Release with notes. Explain the secret handling.",
+    "review": "Review my release workflow: [paste]. Check key exposure, forked-PR risks, unpinned actions, missing checksums, and whether a bad tag could publish something unreviewed."
+  },
+  "sources": "Semantic Versioning (semver.org); Keep a Changelog (keepachangelog.com); Android Developers on app signing; GitHub Docs on releases and artifact attestations; the GoReleaser documentation.",
+  "output": "the GitHub Release v1.0.0.",
+  "badge": "Shipped v1.0.",
+  "milestone": "I shipped a versioned release of Slotbook with Android, container and Go builds."
+}

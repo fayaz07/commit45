@@ -1,0 +1,24 @@
+{
+  "title": "Domain Modeling in Go",
+  "goal": "a pure domain model with a glossary and an ER diagram, with no framework imports.",
+  "prerequisites": "Days 2 and 3.",
+  "learn": "entities vs value objects, invariants, shared vocabulary. In Go: structs, unexported fields, constructor functions that return errors.",
+  "build": "write a glossary in /docs/domain.md and a Mermaid ER diagram. In internal/domain, model Business, Service, Staff, Customer, Booking and TimeSlot with constructors that enforce invariants (a booking ends after it starts; durations are positive). Add table-driven unit tests.",
+  "why_it_matters": "getting the nouns and rules right is cheaper on paper than after tables and screens exist.",
+  "checks": [
+    "domain tests pass",
+    "go list -deps ./internal/domain shows only the standard library",
+    "the diagram renders on GitHub."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "domain-driven design workshops, glossaries and event-storming sessions are how teams align engineers with domain experts.",
+  "prompts": {
+    "analyze": "Using my brief [paste], list the nouns, verbs and business rules as candidate entities, value objects and invariants. Challenge anything that looks like a noun but is really a state or a rule.",
+    "solve": "Implement these Go domain types with constructors that return errors when invariants break, plus table-driven tests. No external packages. Explain why the fields are unexported.",
+    "review": "Review this domain package: [paste]. Look for invariants a caller could bypass, infrastructure concerns leaking in, unclear names and missing edge-case tests."
+  },
+  "sources": "Domain-Driven Design Distilled by Vaughn Vernon; Martin Fowler on ubiquitous language (martinfowler.com); Mermaid docs (mermaid.js.org); Effective Go (go.dev/doc).",
+  "output": "the domain doc and diagram in the repo, rendered by GitHub.",
+  "badge": "Domain Modeler.",
+  "milestone": "I modeled how staff, services and bookings fit together before adding a database."
+}

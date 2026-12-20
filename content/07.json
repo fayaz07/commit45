@@ -1,0 +1,24 @@
+{
+  "title": "Review, Catch-up, Bug Hunt #1",
+  "goal": "close the gaps from Days 1–6 and fix a planted bug.",
+  "prerequisites": "Days 1–6.",
+  "learn": "a debugging method: reproduce, isolate, hypothesize, test the hypothesis, fix, then prove it with a regression test.",
+  "build": "finish unchecked items; review flashcards; test the progress export and import. Then 45 minutes AI-off: on the provided “broken” branch, an endpoint returns the wrong status code and a test fails. Write a 5-line debug log.",
+  "why_it_matters": "debugging skill comes from repetition on small bugs, and review days are where retention happens.",
+  "checks": [
+    "the failing test is green",
+    "the debug log states the root cause in one sentence",
+    "every Phase 1 check is green."
+  ],
+  "complexity": "2/5.",
+  "in_industry": "on-call work and bug triage; “reproduce first” is the opening rule of every good bug report.",
+  "prompts": {
+    "analyze": "Here is a failing test and its output: [paste]. Don’t fix it. Ask me up to 5 questions that would help me narrow down the cause.",
+    "solve": "I believe the root cause is [hypothesis]. Suggest the smallest change and the regression test that would prove it, and tell me what could still be wrong.",
+    "review": "Review my debug log and fix: [paste]. Was the root cause proven or assumed? What would a teammate want in the PR description?"
+  },
+  "sources": "Debugging by David Agans (the nine rules); Why Programs Fail by Andreas Zeller; the Go blog (go.dev/blog) on testing.",
+  "output": "the regression test merged; the log in /docs/debug-log.md.",
+  "badge": "Bug Hunter I.",
+  "milestone": "I tracked down a failing HTTP test, fixed the response and documented the root cause."
+}

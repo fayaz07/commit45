@@ -1,0 +1,24 @@
+{
+  "title": "Legacy Code: Read, Characterize, Fix",
+  "goal": "diagnose and fix a bug in a codebase you did not write.",
+  "prerequisites": "Days 11, 14 and 21.",
+  "learn": "reading unfamiliar code (entry points, data flow); characterization tests; seams; small safe refactors; the strangler pattern; git bisect.",
+  "build": "the platform supplies a small, messy legacy repo with a reported bug (in Go, with a second-language variant if your learners need one). Map it in 30 minutes. Add characterization tests that pin current behavior. Reproduce the bug with a failing test. Make the smallest fix. Refactor one function under test. Write the PR description. The first hour is AI-off.",
+  "why_it_matters": "most real work is changing code you didn’t write. This is the skill that makes an engineer useful in their first month at a new job.",
+  "checks": [
+    "the bug is reproduced by a failing test and then fixed",
+    "all characterization tests still pass",
+    "the PR explains root cause, fix and risk."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "legacy modernization, onboarding to new codebases, and forward-deployed engineers debugging customer-specific code.",
+  "prompts": {
+    "analyze": "Here is a directory tree and the main entry file [paste]. Explain the control flow and data flow in plain language, list what you are unsure about, and say which files to read next and why.",
+    "solve": "Help me write characterization tests for this function [paste] by choosing inputs that expose its current behavior, including the surprising cases. Don’t change the code yet.",
+    "review": "Review my PR description and diff: [paste]. Is the root cause proven? Is the change minimal? What could this break that my tests don’t cover?"
+  },
+  "sources": "Working Effectively with Legacy Code by Michael Feathers; Refactoring by Martin Fowler; the git bisect documentation (git-scm.com); Martin Fowler on the Strangler Fig Application.",
+  "output": "a PR in a fork of the legacy repo and a short write-up.",
+  "badge": "Legacy Whisperer.",
+  "milestone": "I reproduced a bug in unfamiliar code and used tests to protect the fix."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Observability",
+  "goal": "for any request, you can reconstruct what happened from logs, metrics and a trace.",
+  "prerequisites": "Days 22 and 31.",
+  "learn": "logs, metrics and traces; structured logging; request IDs; request rate, errors and duration (RED); OpenTelemetry basics; SLIs and SLOs; actionable alerts. Never log secrets or personal data. In Go: log/slog.",
+  "build": "JSON logs with slog including a correlation ID. A metrics endpoint for rate, errors and duration. OpenTelemetry traces sent to a local collector or Jaeger in Compose. Write 2 SLOs (availability and latency) with error budgets in /docs. Redact sensitive fields.",
+  "why_it_matters": "you can’t fix what you can’t see, and incidents are won or lost on telemetry quality.",
+  "checks": [
+    "one booking request appears as a single trace from HTTP to database",
+    "a test shows log lines carry a request ID and no personal data",
+    "the SLO doc exists",
+    "the metrics endpoint exposes the three RED measures."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "SRE and platform teams own observability stacks, and SLOs drive alerting and release decisions.",
+  "prompts": {
+    "analyze": "For Slotbook, propose the 5 most useful metrics, 3 log fields and 2 SLOs. For each, say what question it answers during an incident.",
+    "solve": "Add slog JSON logging with request IDs, RED metrics and OpenTelemetry tracing to this Go service, with a Compose setup for a local collector and trace UI. Keep it minimal.",
+    "review": "Review my telemetry: [paste log samples and config]. Find personal data in logs, missing correlation IDs, high-cardinality metric labels and alerts that would page for non-issues."
+  },
+  "sources": "the OpenTelemetry documentation (opentelemetry.io); the Google SRE Book and SRE Workbook (SLO chapters, free online); Observability Engineering by Majors, Fong-Jones and Miranda; the Go blog post introducing log/slog.",
+  "output": "a screenshot of a trace and the SLO doc.",
+  "badge": "Observer.",
+  "milestone": "I traced a request through Slotbook and connected it to logs and metrics."
+}

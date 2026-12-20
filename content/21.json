@@ -1,0 +1,24 @@
+{
+  "title": "Review, Catch-up, Bug Hunt #3",
+  "goal": "consolidate Phase 3 and fix a planted tenant leak.",
+  "prerequisites": "Days 15–20.",
+  "learn": "bugs come in families: when you find one, search for its siblings.",
+  "build": "finish gaps; review flashcards. AI-off for 45 minutes: one provided endpoint forgets the tenant filter. Prove it with a test, fix it, then find every other endpoint with the same pattern.",
+  "why_it_matters": "finding the whole class of a bug is what separates senior engineers from one-off fixers.",
+  "checks": [
+    "the leak test is in the suite",
+    "a short note says how you searched for siblings",
+    "every Phase 3 check is green."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "security teams call this variant analysis. Fixing one instance and missing the others is how breaches repeat.",
+  "prompts": {
+    "analyze": "Here is a security bug and its fix [paste]. What other places in a codebase like mine could have the same flaw? Give me search patterns and review questions.",
+    "solve": "Write a test that fails for this leak, then the minimal fix. Then suggest a structural change, such as forcing tenant scoping in the repository, that would make this bug class impossible.",
+    "review": "Review my fix and my search for siblings: [paste]. What did I miss? Could this still leak through caches, logs or background jobs?"
+  },
+  "sources": "the OWASP Top 10 entry on Broken Access Control (owasp.org); the GitHub CodeQL documentation (docs.github.com); Software Engineering at Google (free online).",
+  "output": "regression tests merged and a short write-up in /docs.",
+  "badge": "Bug Hunter III.",
+  "milestone": "I fixed a data isolation bug and added a regression test across businesses."
+}

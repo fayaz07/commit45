@@ -1,0 +1,24 @@
+{
+  "title": "Review, Catch-up, Bug Hunt #4",
+  "goal": "consolidate Phase 4 and fix a planted duplicate-notification bug.",
+  "prerequisites": "Days 22–27.",
+  "learn": "idempotency as a debugging lens: always ask “what if this runs twice?”",
+  "build": "finish gaps; review flashcards. AI-off for 45 minutes: a provided worker sends duplicate emails because an idempotency check is missing. Reproduce it, fix it, add a test. Then a 30-minute whiteboard: design a generic notification service and compare it with your Day 25 design.",
+  "why_it_matters": "duplicate processing is one of the most common production bugs in distributed systems.",
+  "checks": [
+    "the regression test is green",
+    "the comparison notes list 2 differences and why",
+    "every Phase 4 check is green."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "“exactly once” is mostly a myth; production systems use at-least-once delivery plus idempotency.",
+  "prompts": {
+    "analyze": "Here are worker logs showing duplicate sends [paste]. List the possible causes (retry, double poll, crash after send but before commit) and the evidence that would tell them apart.",
+    "solve": "Fix the duplicate by adding an idempotency-key check at the right layer. Explain why that layer, and write a test that reproduces the duplicate first.",
+    "review": "Review my fix: [paste]. Is there still a window between sending and recording? What does at-least-once mean here, and is that acceptable?"
+  },
+  "sources": "Designing Data-Intensive Applications (the discussion of exactly-once and end-to-end arguments); Enterprise Integration Patterns (Idempotent Receiver); the Google SRE Book.",
+  "output": "the regression test and your whiteboard notes in /docs.",
+  "badge": "Bug Hunter IV.",
+  "milestone": "I tracked down a duplicate notification and covered the fix with a regression test."
+}

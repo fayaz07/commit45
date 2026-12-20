@@ -1,0 +1,25 @@
+{
+  "title": "Ship It: Public Deployment",
+  "goal": "the API and a web page reachable at public URLs, deployed from main.",
+  "prerequisites": "Days 2 and 4.",
+  "learn": "what “deploy” means; configuration through environment variables (twelve-factor); health checks.",
+  "build": "read PORT and other settings from the environment. Add a small plain-HTML page in /web that lists services from the API. Deploy the page on GitHub Pages and the API on one host with a free tier (⚠ Verify terms and limits that day; if none fits, run locally and publish a recorded demo). Allow the page’s origin with CORS. Add a post-deploy smoke test that calls /health.",
+  "why_it_matters": "software nobody can reach has no users. Deploying early exposes config and networking problems while they are cheap.",
+  "checks": [
+    "the public /health returns 200",
+    "the page lists services from the deployed API",
+    "git grep finds no secrets",
+    "the smoke test runs in CI."
+  ],
+  "complexity": "3/5. Many moving parts, each simple.",
+  "in_industry": "deploy pipelines, environment configuration, health checks and rollback are daily work for backend and platform teams.",
+  "prompts": {
+    "analyze": "I want to deploy a Go API and a static page for free. Compare 3 hosting approaches on cost risk, cold starts, config handling and lock-in. Tell me which facts I must verify in current official docs.",
+    "solve": "Give me deployment steps for my Go API on [host], reading PORT and other config from environment variables, including a Dockerfile if needed. After each step, tell me the exact check that proves it worked.",
+    "review": "Review my deploy setup: [paste config]. Look for secrets in the repo, missing CORS or health checks, hard-coded URLs and anything that would break on a redeploy."
+  },
+  "sources": "The Twelve-Factor App (12factor.net); GitHub Pages docs (docs.github.com); your host’s official docs; Let’s Go by Alex Edwards (Go web basics).",
+  "output": "public URLs for the API and the page (GitHub Pages).",
+  "badge": "Live on the Internet.",
+  "milestone": "I connected the service list to Slotbook’s API and checked that it still worked after deployment."
+}

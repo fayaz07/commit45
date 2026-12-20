@@ -1,0 +1,25 @@
+{
+  "title": "Web Frontend Foundations",
+  "goal": "a React + TypeScript app that shows services and availability from the Go API.",
+  "prerequisites": "Days 10 and 12.",
+  "learn": "components, props and state, data fetching and effects, typed API clients, CORS.",
+  "build": "a Vite React TypeScript app in /web. Generate types from the OpenAPI file (for example with openapi-typescript). Build the service list and availability views. Allow only known origins with CORS. Run the type-check in CI and deploy to GitHub Pages.",
+  "why_it_matters": "the browser is the most common client, and a typed client turns API changes into compile errors instead of production bugs.",
+  "checks": [
+    "the app shows real availability from the API",
+    "tsc and lint pass in CI",
+    "the deployed page loads",
+    "the README explains the CORS setup."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "frontend and backend teams share OpenAPI contracts; typed clients and contract tests cut integration bugs.",
+  "prompts": {
+    "analyze": "Given my OpenAPI file [paste], design the web app’s component tree and data flow for services and availability. List the loading, empty and error states and where state should live.",
+    "solve": "Create a Vite + React + TypeScript app using types generated from this OpenAPI file. Build the service list and availability view with loading and error states. Add no dependency you can’t justify in one sentence.",
+    "review": "Review this React code: [paste]. Check state placement, effect misuse, race conditions in fetching, unneeded dependencies and accessibility."
+  },
+  "sources": "the React documentation (react.dev); the Vite docs (vite.dev); the TypeScript Handbook (typescriptlang.org); MDN on CORS (developer.mozilla.org).",
+  "output": "the app live on GitHub Pages.",
+  "badge": "Web Client.",
+  "milestone": "Slotbook’s React client now shows real services and available times."
+}

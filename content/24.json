@@ -1,0 +1,24 @@
+{
+  "title": "Booking Lifecycle: State Pattern",
+  "goal": "booking statuses modeled as an explicit state machine.",
+  "prerequisites": "Day 13.",
+  "learn": "the State pattern vs an enum plus if-chains; valid transitions; domain events. In Go: methods on state types, or a transition table.",
+  "build": "states pending, confirmed, completed, cancelled and no-show. Implement a transition table (or state types). Reject illegal transitions with an invalid_transition error. Emit a BookingStatusChanged event. Draw a Mermaid state diagram.",
+  "why_it_matters": "implicit state is where impossible states hide. Explicit machines are testable and documentable.",
+  "checks": [
+    "one test enumerates every (state, action) pair and asserts allowed or denied",
+    "the API returns 409 or 422 for illegal transitions",
+    "the diagram matches the code (generate it from the same table)."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "order, ticket, claim and payment lifecycles are state machines everywhere.",
+  "prompts": {
+    "analyze": "List every state and action for a booking, then build a table of which transitions are allowed. Flag the ambiguous ones (cancel after completion, no-show then reschedule) as questions for the product owner.",
+    "solve": "Implement this transition table in Go as a pure function Apply(state, action) returning the new state, an event and an error, plus a test enumerating all pairs. Generate the Mermaid diagram from the same table.",
+    "review": "Review my state machine: [paste]. Is any transition missing, any state reachable that shouldn’t be, any place that bypasses the machine and sets status directly?"
+  },
+  "sources": "Design Patterns by Gamma, Helm, Johnson and Vlissides (State); Statecharts: A Visual Formalism for Complex Systems by David Harel; Martin Fowler on domain events (martinfowler.com); the Mermaid state-diagram docs.",
+  "output": "the state diagram in /docs.",
+  "badge": "State Master.",
+  "milestone": "I made booking states explicit and tested which transitions should be rejected."
+}

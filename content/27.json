@@ -1,0 +1,25 @@
+{
+  "title": "High-Level Design: Scaling Slotbook",
+  "goal": "a design RFC for 1,000 tenants and 10x traffic, plus one implemented improvement.",
+  "prerequisites": "Days 22–26.",
+  "learn": "back-of-envelope estimation, read/write ratios, stateless services, caching (cache-aside and invalidation), queues, rate limiting, consistency trade-offs, single points of failure.",
+  "build": "write docs/rfc/0001-scaling.md with estimates, bottlenecks, proposed changes and what you won’t do yet. Implement per-tenant and per-IP rate limiting on public endpoints with golang.org/x/time/rate, and note that the limiter is per instance.",
+  "why_it_matters": "seniors are paid to see the next bottleneck before it appears, and to resist building for scale that never arrives.",
+  "checks": [
+    "the RFC states its assumptions with numbers",
+    "a test shows a 429 with a Retry-After header",
+    "a peer can follow the RFC without asking you questions",
+    "the RFC says what to do about the per-instance limit."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "design reviews and RFC cultures; system-design interviews test exactly this.",
+  "prompts": {
+    "analyze": "Given Slotbook’s architecture [paste], estimate load for 1,000 tenants using [assumptions]. Identify the first three bottlenecks in order and the metric that would reveal each.",
+    "solve": "Help me write the RFC sections: goals, estimates, proposed changes, alternatives rejected, risks. Then implement token-bucket rate-limiting middleware in Go with golang.org/x/time/rate and tests.",
+    "review": "Red-team my RFC: [paste]. What fails first at 10x? Which estimate is least justified? What am I building too early?"
+  },
+  "sources": "System Design Interview by Alex Xu; Designing Data-Intensive Applications; the Google SRE Book (free online); the High Scalability blog archive.",
+  "output": "the RFC on the GitHub Pages docs site.",
+  "badge": "Scale Thinker.",
+  "milestone": "I planned for ten times the traffic and implemented one change to help Slotbook scale."
+}

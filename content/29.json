@@ -1,0 +1,25 @@
+{
+  "title": "Security I: OWASP Top 10 and Threat Modeling",
+  "goal": "a threat model for Slotbook and fixes for its top 5 findings.",
+  "prerequisites": "Days 17 and 18.",
+  "learn": "the OWASP Top 10 categories; STRIDE; trust boundaries. Go specifics: parameterized queries, http.MaxBytesReader, server timeouts.",
+  "build": "draw a data-flow diagram and fill a STRIDE table. Walk a checklist over the API: input validation, authorization, security headers, error messages that leak internals, request size limits, http.Server timeouts. Fix the top 5 and add a regression test for each.",
+  "why_it_matters": "the cheapest time to find a vulnerability is before an attacker does, and threat modeling finds design flaws that scanners can’t.",
+  "checks": [
+    "at least 10 threats, each with a mitigation or a named accepted risk",
+    "5 regression tests",
+    "a test asserts the security headers",
+    "the server has read and write timeouts set."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "security design reviews, annual penetration tests, and SOC 2 or ISO 27001 audits.",
+  "prompts": {
+    "analyze": "Here is my data-flow diagram [paste]. Walk each trust boundary and apply STRIDE. List threats ranked by impact and likelihood, and say which are already mitigated.",
+    "solve": "For these top findings [list], propose the minimal Go fix and a regression test for each. Explain the attack so I understand what the test proves.",
+    "review": "Review my code for OWASP Top 10 issues: [paste]. For each claim, cite the line and say how confident you are. I will verify each one myself."
+  },
+  "sources": "the OWASP Top 10 and Cheat Sheet Series (owasp.org); Threat Modeling: Designing for Security by Adam Shostack; the Go security documentation (go.dev/security).",
+  "output": "the threat model and a SECURITY.md in the repo.",
+  "badge": "Threat Modeler.",
+  "milestone": "I mapped out Slotbook’s biggest security risks and addressed the top five."
+}

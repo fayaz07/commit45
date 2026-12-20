@@ -1,0 +1,24 @@
+{
+  "title": "Multi-Tenancy, Roles, Audit Log",
+  "goal": "two businesses use the system and never see each other’s data.",
+  "prerequisites": "Days 13 and 17.",
+  "learn": "tenancy models (shared schema with tenant_id vs a schema or database per tenant), role-based access (owner, staff, customer), IDOR, audit logs.",
+  "build": "add tenant_id to tenant-owned tables. Enforce scoping in the repository layer using the tenant from the session, never from the request body. Add role checks. Write an audit-log row for each booking create or cancel. Stretch: Postgres row-level security.",
+  "why_it_matters": "a tenant leak is the worst-case incident for a SaaS. Enforce isolation structurally instead of relying on everyone remembering a WHERE clause.",
+  "checks": [
+    "a test creates two tenants and proves that cross-tenant read, update and delete by ID all fail",
+    "audit rows exist",
+    "a repository-level test fails if a query lacks tenant scoping."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "every B2B SaaS has tenant-isolation reviews, and audit logs are a compliance requirement for many customers.",
+  "prompts": {
+    "analyze": "Act as an attacker with a valid account in tenant A. List 10 ways to reach tenant B’s data in my API (IDOR, filter bypass, mass assignment, cached responses) and rank them by likelihood.",
+    "solve": "Add tenant scoping to this repository layer so queries cannot run without a tenant, plus role checks and an audit log. Show me how to test cross-tenant access automatically.",
+    "review": "Review this multi-tenant code: [paste]. Find any query, cache key, background job or log line that could cross tenants. Check that roles are enforced server-side."
+  },
+  "sources": "the OWASP cheat sheets on authorization and IDOR (cheatsheetseries.owasp.org); the PostgreSQL docs on row security policies; vendor whitepapers on SaaS tenant isolation (search that phrase).",
+  "output": "the tenant-isolation test suite in CI and an ADR on the tenancy model.",
+  "badge": "Tenant Guardian.",
+  "milestone": "I tested that one business can’t read or change another business’s bookings."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Android Staff App: MVVM",
+  "goal": "staff log in on Android and see today’s bookings, in two languages.",
+  "prerequisites": "Days 6 and 17.",
+  "learn": "MVVM with ViewModel and StateFlow; unidirectional data flow; Compose state; secure credential storage (⚠ Verify current Android guidance); plurals and locale-aware formatting.",
+  "build": "a login screen and today’s schedule screen; a repository layer over the API client; ViewModel unit tests; plurals for “N bookings”; a second language in a values-xx folder. Add an Android build and unit-test job to CI.",
+  "why_it_matters": "mobile architecture prevents logic buried in UI code that breaks on rotation and can’t be tested.",
+  "checks": [
+    "CI builds the debug APK and runs the unit tests",
+    "the app shows today’s bookings for the logged-in tenant",
+    "no tokens appear in logs",
+    "the app renders correctly in the second locale."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "Android teams use MVVM or MVI with Compose and are expected to test ViewModels; Google’s architecture guide is the default reference.",
+  "prompts": {
+    "analyze": "Draw the layers for an Android staff app (UI, ViewModel, repository, network). For the schedule screen, list its states and the events that move between them, and flag anything that belongs in a different layer.",
+    "solve": "Implement login and the schedule screen with a ViewModel exposing StateFlow, a repository, and unit tests for the ViewModel. No network calls in composables. Explain the data flow.",
+    "review": "Review this Android code: [paste]. Check layer violations, state mishandling, coroutine scope leaks, token storage, hard-coded strings and untested ViewModel branches."
+  },
+  "sources": "Android Developers, Guide to app architecture and state in Compose (developer.android.com); the Kotlin coroutines and Flow docs (kotlinlang.org); Android Developers on plurals and localization.",
+  "output": "a debug APK as a GitHub Actions artifact, plus screenshots in both languages.",
+  "badge": "Staff in Pocket.",
+  "milestone": "I built a staff view for today’s bookings on Android and checked it in two languages."
+}

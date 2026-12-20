@@ -1,0 +1,24 @@
+{
+  "title": "Containers",
+  "goal": "the whole stack runs with docker compose up from a clean clone, using small non-root images.",
+  "prerequisites": "Days 9 and 22.",
+  "learn": "images vs containers, layers and caching, multi-stage builds, static Go binaries, running as non-root, healthchecks, .dockerignore, configuration through environment variables.",
+  "build": "a multi-stage Dockerfile for the API that produces a static binary on a minimal base image (distroless or scratch, with CA certificates if needed). Build the web app as static files. Write a Compose file with Postgres, API, web and worker, plus a migration step and healthchecks. Add an image scan (for example Trivy) in CI.",
+  "why_it_matters": "one artifact from laptop to production removes “works on my machine” and makes customer deployments (Day 41) simple.",
+  "checks": [
+    "a clean clone plus docker compose up gives a working app",
+    "a command proves the API runs as non-root",
+    "image sizes and the scan report are recorded."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "container images are the standard unit of deployment, and scanning plus minimal base images are routine security work.",
+  "prompts": {
+    "analyze": "Given my Go service’s needs (Postgres, outbound TLS, zone data), list what the runtime image must contain and must not. Compare scratch, distroless and Alpine trade-offs.",
+    "solve": "Write a multi-stage Dockerfile for this Go service producing a small non-root image, plus a Compose file with Postgres, migrations and healthchecks. Explain every line that affects security or size.",
+    "review": "Review my Dockerfile and Compose file: [paste]. Check image size, cache efficiency, root user, secrets baked into layers, missing healthchecks and unpinned base images."
+  },
+  "sources": "the Docker documentation on multi-stage builds and best practices (docs.docker.com); the Distroless project README (GoogleContainerTools on GitHub); the Trivy documentation; Docker Deep Dive by Nigel Poulton.",
+  "output": "the image in GitHub Container Registry and the Compose file in the repo.",
+  "badge": "Container Captain.",
+  "milestone": "I started the full Slotbook stack from a fresh clone with Docker Compose."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Offline-First Android: Room and Sync",
+  "goal": "the schedule stays visible offline, and staff actions sync later without being lost or applied twice.",
+  "prerequisites": "Day 19.",
+  "learn": "offline-first design (the local database as source of truth), Room, WorkManager, retries with backoff, conflict handling, idempotency keys.",
+  "build": "cache bookings in Room and render from it. Queue “mark completed” and “no-show” actions locally and sync them with WorkManager and backoff. Send an idempotency key with each action, and add support for it in the Go API. When the server disagrees, show the server’s state and tell the user.",
+  "why_it_matters": "staff work in basements and clinics with bad signal, and apps that need constant connectivity fail where it matters.",
+  "checks": [
+    "in airplane mode the schedule shows and an action queues",
+    "on reconnect it syncs (manual checklist with screenshots)",
+    "a unit test covers the conflict case",
+    "a server test shows a duplicate send is applied once."
+  ],
+  "complexity": "5/5. Distributed-systems problems on a phone.",
+  "in_industry": "field-service, healthcare and logistics apps are offline-first, and sync conflicts are a classic hard problem.",
+  "prompts": {
+    "analyze": "List 8 failure scenarios for syncing queued actions from a phone (app killed mid-sync, duplicate send, server state changed, clock skew, token expiry). For each, say what the user should see and what the server should do.",
+    "solve": "Implement Room caching and a WorkManager sync worker with exponential backoff and idempotency keys, plus the Go endpoint changes to honor them. Work in small steps with tests after each.",
+    "review": "Review my sync design and code: [paste]. Which failure scenarios does it not handle? Where could an action be lost or applied twice?"
+  },
+  "sources": "Android Developers, Build an offline-first app and the WorkManager guides (developer.android.com); Designing Data-Intensive Applications by Martin Kleppmann (replication and consistency); Stripe’s engineering post on idempotency in robust APIs (search its title).",
+  "output": "a screen-recorded demo of offline to online sync, and the APK as a CI artifact.",
+  "badge": "Offline Hero.",
+  "milestone": "I took Slotbook offline on Android and tested whether queued changes synced after reconnecting."
+}

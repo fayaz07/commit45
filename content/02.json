@@ -1,0 +1,25 @@
+{
+  "title": "Go Basics and Your First API",
+  "goal": "a Go API with GET /health and GET /services, plus one automated test.",
+  "prerequisites": "Day 1; the first half of A Tour of Go (finish it alongside this day).",
+  "learn": "requests, responses, methods, status codes, headers, JSON. Go basics: packages, structs, slices, errors as values, encoding/json.",
+  "build": "handlers for GET /health (status ok, as JSON) and GET /services (a hard-coded list). Unknown routes return a JSON 404. Inspect both with curl and the browser’s Network tab. Test with net/http/httptest.",
+  "why_it_matters": "HTTP is the contract between every client and server you will build. Go’s standard library keeps it visible, with no framework magic.",
+  "checks": [
+    "go test ./... passes",
+    "curl -i shows 200 and JSON",
+    "an unknown route returns 404 with a JSON body",
+    "gofmt -l . prints nothing."
+  ],
+  "complexity": "2/5. A new language plus a first server, but a small surface.",
+  "in_industry": "load balancers and orchestrators poll health endpoints; every production service has one.",
+  "prompts": {
+    "analyze": "I’m building a Go HTTP API with /health and /services. Before any code, explain the request-response cycle for it, list the standard-library packages involved, and ask me 3 questions to check I understand status codes and JSON encoding.",
+    "solve": "Write a minimal Go net/http server with GET /health and GET /services, JSON responses, a JSON 404 and one httptest test. Keep it under 80 lines, use only the standard library, and comment why each import exists.",
+    "review": "Review this Go code: [paste]. Check error handling, status codes, Content-Type headers, naming and test quality. Rank findings by importance and quote the line for each."
+  },
+  "sources": "A Tour of Go; Go by Example (gobyexample.com); net/http and httptest package docs (pkg.go.dev); MDN, An overview of HTTP (developer.mozilla.org).",
+  "output": "a README snippet or terminal recording showing the curl calls and test output.",
+  "badge": "Hello, HTTP, earned when the API and its test pass.",
+  "milestone": "Slotbook has its first two API endpoints. I checked the JSON responses and wrote my first HTTP test in Go."
+}

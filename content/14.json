@@ -1,0 +1,24 @@
+{
+  "title": "Review, Catch-up, Bug Hunt #2",
+  "goal": "consolidate Phase 2 and fix a planted bug in availability.",
+  "prerequisites": "Days 8–13.",
+  "learn": "regression tests: write the failing test first for every bug, and keep it forever.",
+  "build": "finish gaps; review flashcards. AI-off for 45 minutes: a provided branch lets bookings overlap by the buffer time. Write a failing test, then fix it.",
+  "why_it_matters": "bugs in core logic are cheapest to fix when a test pins them and explains them.",
+  "checks": [
+    "the regression test is in the suite and green",
+    "the debug log names the root cause",
+    "every Phase 2 check is green."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "postmortems almost always list a regression test as an action item.",
+  "prompts": {
+    "analyze": "Here is a bug report and a failing test [paste]. Without fixing it, list 5 hypotheses ranked by likelihood and a cheap way to test each.",
+    "solve": "My hypothesis is [x]. Propose the smallest fix and a regression test, and tell me what else this change could break.",
+    "review": "Review my fix and test: [paste]. Does the test fail for the original bug and for close variants? Is the fix broader than it needs to be?"
+  },
+  "sources": "Working Effectively with Legacy Code by Michael Feathers; The Pragmatic Programmer (the debugging chapter); the Go wiki on table-driven tests.",
+  "output": "the regression test merged and the debug log updated.",
+  "badge": "Bug Hunter II.",
+  "milestone": "I fixed an availability bug and wrote a regression test to keep it from coming back."
+}

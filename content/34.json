@@ -1,0 +1,24 @@
+{
+  "title": "Load Testing and Performance",
+  "goal": "a measured baseline and one measured improvement.",
+  "prerequisites": "Days 9, 31 and 32.",
+  "learn": "latency percentiles (p50, p95, p99), throughput, saturation, N+1 queries, indexes and EXPLAIN, connection pools. In Go: profiling with pprof. Measure before you optimize.",
+  "build": "a k6 script covering availability and booking, run against your own local Compose stack only, never against a service you don’t own. Find the slowest query with EXPLAIN ANALYZE, capture a CPU profile with pprof, fix it with an index or by removing an N+1, and rerun.",
+  "why_it_matters": "performance work without measurement is guesswork. The skill is proving that one change mattered.",
+  "checks": [
+    "a short report shows before and after p95 and names the single change responsible",
+    "a small smoke version of the load test runs in CI",
+    "the profile is saved."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "performance engineering, capacity planning, and load tests before launches and sales events.",
+  "prompts": {
+    "analyze": "Here are my k6 results and slow-query plan [paste]. Where is the time going: application, database or network? List the three most likely bottlenecks and the measurement that would confirm each.",
+    "solve": "Write a k6 script for availability and booking with realistic think time and thresholds on p95 and error rate. Then, given this EXPLAIN ANALYZE output [paste], propose the smallest fix and how to re-measure.",
+    "review": "Review my before/after report: [paste]. Is the comparison fair (same data, warm cache, same hardware)? Could noise explain the gain? What did I not measure?"
+  },
+  "sources": "the k6 documentation (grafana.com/docs/k6); the PostgreSQL docs on EXPLAIN and Use the Index, Luke; the Go blog post on profiling Go programs; Systems Performance by Brendan Gregg.",
+  "output": "the report in /docs and the k6 summary as a CI artifact.",
+  "badge": "Performance Tuner.",
+  "milestone": "I measured Slotbook under load and compared latency before and after one change."
+}

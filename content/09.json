@@ -1,0 +1,25 @@
+{
+  "title": "PostgreSQL and Migrations",
+  "goal": "a real schema created only by versioned migrations, with typed Go queries.",
+  "prerequisites": "Day 8; Docker installed.",
+  "learn": "tables, keys, constraints, indexes; why production schemas are never edited by hand; what sqlc generates.",
+  "build": "run Postgres with Docker Compose. Choose goose or golang-migrate and write migrations for the domain tables with NOT NULL, CHECK and foreign-key constraints. Add a seed script. Write 5 SQL queries by hand first (AI-off), then generate typed Go for them with sqlc.",
+  "why_it_matters": "data outlives code. A schema with real constraints stops bad data that application bugs would otherwise let in.",
+  "checks": [
+    "migrations on an empty database produce the schema",
+    "running them again changes nothing",
+    "tests show the constraints reject invalid rows",
+    "sqlc generation is clean in CI."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "migrations run in CI/CD, database specialists review them, and “never edit production by hand” is standard.",
+  "prompts": {
+    "analyze": "Given my domain model [paste], propose tables, keys, constraints and indexes. For each, say what bug or bad data it prevents, and which queries I will run most often.",
+    "solve": "Write migration files for this schema in [goose or golang-migrate], a seed script, and sqlc query files for [list queries]. Show the down migrations and warn me about any that lose data.",
+    "review": "Review this schema and my 5 SQL queries: [paste]. Check missing constraints, index needs (reason from EXPLAIN), N+1 risks and migrations that would be unsafe on a live table."
+  },
+  "sources": "PostgreSQL documentation (postgresql.org/docs); Use the Index, Luke (use-the-index-luke.com); sqlc docs (docs.sqlc.dev); the goose or golang-migrate README on GitHub.",
+  "output": "migrations and a schema diagram in the repo; a CI job that applies migrations to a throwaway Postgres.",
+  "badge": "Schema Smith.",
+  "milestone": "I made the Slotbook database reproducible from migrations and generated typed Go queries."
+}

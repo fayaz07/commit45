@@ -1,0 +1,23 @@
+{
+  "title": "Preventing Double Bookings",
+  "goal": "two simultaneous requests for the same slot can never both succeed.",
+  "prerequisites": "Days 11 and 13.",
+  "learn": "race conditions, transactions, isolation levels, row locks, unique and exclusion constraints, optimistic concurrency. In Go: goroutines and sync.WaitGroup.",
+  "build": "write a Go test that launches many goroutines booking one slot through the API, and watch it fail. Then fix it with a Postgres exclusion constraint on staff plus time range (btree_gist extension and a tstzrange column), mapping the violation to a 409 with code slot_unavailable. Record the alternatives (SELECT ... FOR UPDATE, serializable transactions, advisory locks) in an ADR. Spend the first 45 minutes AI-off.",
+  "why_it_matters": "a double booking is the bug customers remember. Solving it in the database makes it impossible regardless of application bugs.",
+  "checks": [
+    "the concurrency test fails before the fix and passes 100 repeated runs after it (go test -count=100)",
+    "the ADR is committed."
+  ],
+  "complexity": "5/5.",
+  "in_industry": "ticketing, flights and inventory systems; the same pattern appears in payments and seat reservations.",
+  "prompts": {
+    "analyze": "Explain how two concurrent booking requests can both pass an ‘is the slot free?’ check. Walk through the timeline step by step, then list four ways to prevent it and the trade-offs of each.",
+    "solve": "Implement a Postgres exclusion constraint for non-overlapping bookings per staff member (btree_gist, tstzrange), the migration, and the Go error mapping to 409. Include the concurrency test.",
+    "review": "Review my concurrency fix and test: [paste]. Could the test pass by luck? What about bookings across time zones, cancelled bookings, or updates that move a booking?"
+  },
+  "sources": "the PostgreSQL docs on explicit locking, constraints and range types; Designing Data-Intensive Applications (the transactions chapter); the Go documentation on the data race detector.",
+  "output": "the ADR and the concurrency test in CI, plus a short write-up.",
+  "badge": "Race Winner.",
+  "milestone": "I sent two requests for the same slot at once and verified that only one booking could win."
+}

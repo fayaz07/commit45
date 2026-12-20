@@ -1,0 +1,24 @@
+{
+  "title": "Clean / Hexagonal Architecture in Go",
+  "goal": "a codebase organized into ports and adapters, with dependency rules enforced by the compiler and by CI.",
+  "prerequisites": "Day 13.",
+  "learn": "the dependency rule; domain, application and adapter layers; ports and adapters; when this is overkill; Go’s internal/ packages.",
+  "build": "lay out internal/domain, internal/app (use cases and ports), internal/adapters (postgres, http, notifier, payments) and cmd/api as the composition root. Define ports (BookingRepository, Clock, Notifier, PaymentGateway). Enforce the direction with a golangci-lint depguard rule. Draw C4 context and container diagrams in Mermaid.",
+  "why_it_matters": "boundaries keep a codebase changeable as it grows. The compiler and CI enforce what code reviews forget.",
+  "checks": [
+    "CI fails when the domain imports an adapter (prove it with a deliberately violating commit, then revert)",
+    "all tests pass",
+    "the diagrams render in /docs."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "hexagonal and clean architecture are common in large services; architecture decision records and “fitness functions” guard them.",
+  "prompts": {
+    "analyze": "Here is my package tree and its imports [paste]. Map the actual dependencies against the intended direction (domain, then app, then adapters). List every violation and the cheapest fix for each.",
+    "solve": "Give me a refactor plan to move this Go code into domain, app and adapters in steps of under 100 changed lines each, with the test to run after each step. Don’t change behavior.",
+    "review": "Review my new structure and lint rules: [paste]. Is any layer leaking, is the composition root doing business logic, and is this over-engineered for a service this size?"
+  },
+  "sources": "Hexagonal Architecture by Alistair Cockburn; the C4 model by Simon Brown (c4model.com); Building Evolutionary Architectures by Ford, Parsons and Kua; the Go 1.4 release notes on internal packages.",
+  "output": "the C4 diagrams in the repo or on the GitHub Pages docs site.",
+  "badge": "Boundary Keeper.",
+  "milestone": "I put dependency checks in place to keep booking logic separate from infrastructure."
+}

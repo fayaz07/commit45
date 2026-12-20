@@ -1,0 +1,24 @@
+{
+  "title": "Requirements: From Vague Ask to Scoped Brief",
+  "goal": "a one-page product brief and 10 user stories for Slotbook.",
+  "prerequisites": "Day 1. No code needed.",
+  "learn": "problem statement, users, non-goals, user stories, Given/When/Then acceptance criteria.",
+  "build": "ask the AI to role-play a small clinic owner who answers vaguely, then run a 20-minute discovery interview. Write /docs/brief.md (problem, users, 3 must-haves, non-goals, risks, open questions) and 10 stories in Given/When/Then form.",
+  "why_it_matters": "most wasted engineering comes from building the wrong thing. Turning a vague ask into testable scope is the core forward-deployed skill.",
+  "checks": [
+    "/docs/brief.md exists",
+    "every story has criteria a test could check",
+    "at least 5 open questions each name who could answer them."
+  ],
+  "complexity": "2/5. No tooling, but ambiguity is hard.",
+  "in_industry": "discovery calls, product requirement documents and statements of work; consultants and forward-deployed engineers run these every engagement.",
+  "prompts": {
+    "analyze": "Act as the owner of a small [clinic or salon]. Answer my questions vaguely, like a busy real person. I will interview you for 20 minutes to find out what booking problems you have. Stay in character and don’t volunteer details.",
+    "solve": "From these interview notes [paste], draft a one-page brief: problem, users, 3 must-haves, non-goals, risks, open questions. Then write 10 user stories with Given/When/Then criteria. Mark every assumption you made.",
+    "review": "Critique my brief and stories: [paste]. Find ambiguous words, untestable criteria, hidden assumptions and missing edge cases (cancellations, no-shows, time zones). Say what a real customer should confirm."
+  },
+  "sources": "User Story Mapping by Jeff Patton; The Mom Test by Rob Fitzpatrick; Atlassian’s agile guides on user stories (atlassian.com); Martin Fowler on Given-When-Then (martinfowler.com).",
+  "output": "brief.md rendered on GitHub; optionally a small docs site on GitHub Pages.",
+  "badge": "Scope Setter.",
+  "milestone": "I turned a vague booking request into a one-page product brief and ten testable user stories."
+}

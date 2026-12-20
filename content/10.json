@@ -1,0 +1,25 @@
+{
+  "title": "REST API: Resources, Validation, Errors",
+  "goal": "CRUD endpoints for services and bookings with validation, pagination and one error format.",
+  "prerequisites": "Days 2 and 9.",
+  "learn": "resource design, safe and idempotent methods, pagination, validating at the boundary, problem-details-style errors (RFC 9457), stable error codes.",
+  "build": "wire handlers to the sqlc queries. Validate requests in one place. Paginate lists. Return errors as a JSON body with the HTTP status, a stable code (such as slot_unavailable) and field-level details, never translated text. Write an OpenAPI file and generate types or stubs with oapi-codegen.",
+  "why_it_matters": "a predictable contract lets web, Android and customers integrate without asking you questions, and stable codes make translation possible.",
+  "checks": [
+    "invalid input returns 400 with field errors and codes",
+    "the OpenAPI file passes a linter",
+    "at least 10 API tests pass",
+    "a contract test confirms responses match the spec."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "API design reviews, OpenAPI docs and versioning policy. Customers judge a product by its error messages.",
+  "prompts": {
+    "analyze": "For Slotbook’s services and bookings, propose REST resources, methods, status codes and an error format. Point out where an action endpoint (like POST /bookings/{id}/cancel) beats pure CRUD, and why.",
+    "solve": "Implement these Go handlers using my sqlc queries: [paste]. Validate input, paginate lists, return errors as status, code and details, and keep handlers thin. Update the OpenAPI file to match.",
+    "review": "Review my API against my OpenAPI file: [paste both]. Find mismatches, inconsistent status codes, leaky error messages, missing pagination limits and untested paths."
+  },
+  "sources": "RFC 9457, Problem Details for HTTP APIs (rfc-editor.org); the OpenAPI Specification (spec.openapis.org); Let’s Go by Alex Edwards; Microsoft REST API Guidelines (on GitHub).",
+  "output": "API docs rendered from the OpenAPI file with a static renderer and published on GitHub Pages.",
+  "badge": "Contract Keeper.",
+  "milestone": "I built booking and service endpoints with validation and a consistent error format."
+}

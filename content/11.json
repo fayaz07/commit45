@@ -1,0 +1,25 @@
+{
+  "title": "Testing Strategy",
+  "goal": "a test pyramid: unit tests, integration tests against real Postgres, and one end-to-end test.",
+  "prerequisites": "Days 9 and 10.",
+  "learn": "the test pyramid, what to mock (less than you think), table-driven tests, flaky tests, the TDD loop, why coverage is not quality, the race detector.",
+  "build": "add integration tests against a real Postgres (testcontainers-go, or a Compose service in CI). Add one end-to-end flow through an httptest.Server: create service, create booking, list. Use TDD for one new rule: bookings must be in the future. Run everything with -race.",
+  "why_it_matters": "tests are what let you change code, and accept AI-written code, without fear.",
+  "checks": [
+    "CI runs all three layers",
+    "git log shows the test commit before its implementation commit",
+    "the suite finishes in a few minutes",
+    "go test -race ./... is clean."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "test-strategy reviews, flaky-test quarantines, and regression suites that gate releases.",
+  "prompts": {
+    "analyze": "Here is my code layout [paste]. Propose what to test at unit, integration and end-to-end level for the booking feature, what to mock and what never to mock, and the three riskiest behaviors.",
+    "solve": "I will write the failing test for this rule: [rule]. Once I paste it, implement the minimal Go code to pass it without special-casing my test data. Then suggest one more failing test.",
+    "review": "Review these tests: [paste]. Do they test behavior or implementation? Which would still pass if the code were broken? Suggest 3 mutations I should try by hand."
+  },
+  "sources": "Learn Go with Tests by Chris James (free online); the Go blog, Using Subtests and Sub-benchmarks (go.dev/blog); Test-Driven Development: By Example by Kent Beck; the testcontainers-go documentation.",
+  "output": "the test report as a CI artifact and a test summary in the README.",
+  "badge": "Test Pyramid.",
+  "milestone": "I tested Slotbook at three levels, from individual functions to a complete booking flow."
+}

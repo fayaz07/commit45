@@ -1,0 +1,25 @@
+{
+  "title": "Payments: Adapters, Idempotency, Webhooks",
+  "goal": "take a deposit through a provider’s test mode (or a local fake), robustly.",
+  "prerequisites": "Days 22 and 25.",
+  "learn": "the Adapter pattern, idempotency keys, webhook signature verification (HMAC), saga-style compensation. Never store card data.",
+  "build": "a PaymentGateway port with an adapter for a provider’s test mode (⚠ Verify the provider’s docs and availability in your country) or a fake gateway. A webhook endpoint that verifies signatures with a constant-time comparison and stores processed event IDs. A booking stays pending until paid. A job expires unpaid bookings and releases the slot, using an injected Clock.",
+  "why_it_matters": "money paths punish sloppiness, and the same retry-safe design applies to any external system.",
+  "checks": [
+    "replaying the same webhook twice changes state once",
+    "a bad signature is rejected",
+    "an unpaid booking releases its slot (fake-clock test)",
+    "grep and a test confirm no card data is stored or logged."
+  ],
+  "complexity": "5/5.",
+  "in_industry": "every marketplace and booking product integrates payments, and reconciliation and missed-webhook incidents are routine.",
+  "prompts": {
+    "analyze": "List what can go wrong between a customer paying and my system recording it (webhook arrives before the redirect, duplicate webhooks, timeouts, partial failures). For each, say what my system should do.",
+    "solve": "Implement a PaymentGateway port, a fake adapter, a webhook handler with HMAC signature verification and idempotent event storage, and an expiry job with an injected clock. Name the docs I should check for the real provider.",
+    "review": "Review my payment code: [paste]. Check signature verification, replay protection, idempotency, the race between expiry and payment, and any sensitive data in logs."
+  },
+  "sources": "your chosen provider’s official API and webhook docs; Microservices Patterns by Chris Richardson (sagas); the Go crypto/hmac docs (pkg.go.dev).",
+  "output": "a sequence diagram and the test results; a public webhook endpoint if your API is deployed.",
+  "badge": "Payments Pro.",
+  "milestone": "I tested booking deposits and repeated payment callbacks without charging real money."
+}

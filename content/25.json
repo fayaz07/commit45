@@ -1,0 +1,25 @@
+{
+  "title": "Events, Notifications, Outbox",
+  "goal": "confirmation notifications are delivered reliably, in the customer’s language, even when the email provider is down.",
+  "prerequisites": "Days 22 and 24.",
+  "learn": "Observer and pub/sub, Adapter, the dual-write problem, the transactional outbox, at-least-once delivery, retries with exponential backoff, idempotent consumers. In Go: a worker goroutine, context cancellation, graceful shutdown.",
+  "build": "an outbox table written in the same transaction as the booking. A worker polls it using FOR UPDATE SKIP LOCKED and sends through the Notifier port (a console or fake adapter locally). Pick message templates by the customer’s locale with a fallback. Add backoff and a failed status after N attempts, and shut down cleanly.",
+  "why_it_matters": "calling email inside a request either loses messages or blocks bookings. The outbox is the standard answer.",
+  "checks": [
+    "a test makes the notifier fail and shows the booking is still saved and the message is sent once the notifier recovers",
+    "a duplicate-send test shows an idempotency key prevents double delivery",
+    "a locale-fallback test passes",
+    "the worker stops cleanly on shutdown."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "outbox and change-data-capture patterns in microservices; streaming platforms solve the same problem at larger scale.",
+  "prompts": {
+    "analyze": "Explain what goes wrong if I commit the booking and then call the email API, and what goes wrong in the opposite order. Draw the timeline of each failure.",
+    "solve": "Implement an outbox table and worker in Go using SELECT FOR UPDATE SKIP LOCKED, exponential backoff, locale-based templates and context-based graceful shutdown. Include a failing-notifier test.",
+    "review": "Review my outbox and worker: [paste]. Check lost messages, duplicates, poison messages, locking with two workers, shutdown behavior and missing locale fallbacks."
+  },
+  "sources": "microservices.io by Chris Richardson (the Transactional Outbox pattern); the PostgreSQL docs on SKIP LOCKED; Enterprise Integration Patterns by Hohpe and Woolf; Rob Pike’s Go Concurrency Patterns talk.",
+  "output": "a sequence diagram in /docs and a log excerpt showing a retry.",
+  "badge": "Reliable Messenger.",
+  "milestone": "I tested how Slotbook retries a failed notification without sending duplicates."
+}

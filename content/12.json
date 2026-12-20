@@ -1,0 +1,24 @@
+{
+  "title": "Availability and Time Zones",
+  "goal": "a pure function that computes available slots for a service on a date, correct across time zones and DST changes.",
+  "prerequisites": "Days 8 and 11.",
+  "learn": "store instants in UTC and the business’s IANA zone separately; DST gaps and overlaps; working hours, buffers, slot size. In Go: time.LoadLocation, In, Format.",
+  "build": "Availability(workingHours, bookings, duration, loc, date) returning slots, exposed as GET /services/{id}/availability. Table-driven tests: normal day, fully booked, booking across midnight, and both DST-change days for one chosen zone. Write the first version AI-off (about 60 minutes). Import time/tzdata so zone data exists inside containers.",
+  "why_it_matters": "time bugs are among the most expensive in scheduling software, and they come back twice a year.",
+  "checks": [
+    "at least 8 table tests pass, including both DST transitions",
+    "the endpoint output matches the documented format",
+    "the same tests pass inside the container image."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "calendar, travel and healthcare scheduling teams keep hard-won rules for time handling.",
+  "prompts": {
+    "analyze": "List every way a time-zone or DST edge case can break a booking system (gaps, overlaps, midnight, zone-rule changes, a server in another zone). For each, give a concrete example date in [zone].",
+    "solve": "Here are my tests [paste]. Implement the availability function in Go to satisfy them, using time.Location and no hard-coded offsets. Explain how it handles the DST gap and overlap days.",
+    "review": "Review my availability code and tests: [paste]. Which time-related cases are still untested? Try to construct an input that breaks it."
+  },
+  "sources": "Falsehoods Programmers Believe About Time by Noah Sussman; the Go time package docs (pkg.go.dev); the IANA Time Zone Database (iana.org); Jon Skeet’s writing on date and time.",
+  "output": "a short “time rules” doc in the repo and the tested endpoint on your public URL.",
+  "badge": "Time Lord.",
+  "milestone": "I tested which appointment slots should appear when the clocks change."
+}

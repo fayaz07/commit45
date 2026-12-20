@@ -1,0 +1,25 @@
+{
+  "title": "Security II: Secrets, Dependencies, Supply Chain",
+  "goal": "CI automatically catches leaked secrets and vulnerable dependencies, and produces an SBOM.",
+  "prerequisites": "Day 4.",
+  "learn": "secrets management and rotation; vulnerability scanning; typosquatting and AI-invented package names; lockfiles (go.sum, package-lock.json); what an SBOM is.",
+  "build": "add secret scanning (Gitleaks, or the platform feature; ⚠ Verify availability). Run govulncheck ./... and npm audit (or OSV-Scanner). Add Dependabot or Renovate. Add static analysis (CodeQL, ⚠ Verify availability, or gosec). Generate an SBOM (for example Syft or CycloneDX tooling) as a CI artifact. Pin third-party GitHub Actions to commit SHAs. Write a “new dependency checklist”: does it exist, is it maintained, what is its license.",
+  "why_it_matters": "most of the code you ship is someone else’s, and supply-chain incidents are now routine.",
+  "checks": [
+    "a planted fake secret fails CI",
+    "the vulnerability report is visible in CI",
+    "the SBOM is a downloadable artifact",
+    "every third-party action is pinned."
+  ],
+  "complexity": "3/5.",
+  "in_industry": "dependency review, SBOM requests from enterprise and government customers, and supply-chain attacks drive these controls.",
+  "prompts": {
+    "analyze": "List the ways my dependency tree and CI pipeline could be attacked (typosquatting, a compromised action, a leaked token, a malicious update). For each, say which control would stop it and what it costs.",
+    "solve": "Add secret scanning, govulncheck, npm audit, dependency-update PRs, an SBOM step and SHA-pinned actions to this workflow: [paste]. Explain what each step protects against.",
+    "review": "Review my CI security setup: [paste]. What would still get through? Check token permissions, secrets exposure to forks, and noisy alerts people will learn to ignore."
+  },
+  "sources": "the Go vulnerability management docs (go.dev/security/vuln); OSV (osv.dev); the SLSA framework (slsa.dev); GitHub Docs on Dependabot and code scanning; the CycloneDX and SPDX specifications.",
+  "output": "CI reports and the SBOM artifact.",
+  "badge": "Supply Chain Sentinel.",
+  "milestone": "I added automated checks for leaked secrets and vulnerable dependencies."
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Customer Data Integration: Messy CSV Import",
+  "goal": "safely import a customer’s messy legacy spreadsheet.",
+  "prerequisites": "Days 10 and 13.",
+  "learn": "ETL basics; cleaning data; encoding, date and phone-format traps; dry runs; idempotent imports; error reports. Locale issues: date order and name formats.",
+  "build": "the platform supplies a deliberately messy CSV (mixed date formats including ambiguous day/month, duplicates, a byte-order mark, bad phone numbers, accented and non-Latin names, typos). Build an import with encoding/csv that parses, validates and normalizes, with a dry-run mode, a per-row error report, an idempotent re-run and a summary. For an extra challenge, implement the same importer in TypeScript.",
+  "why_it_matters": "“our data lives in Excel” is the most common forward-deployed reality, and you earn trust by how carefully you treat a customer’s data.",
+  "checks": [
+    "dry-run counts match the expected numbers for the provided file",
+    "a second run creates zero duplicates",
+    "bad rows are reported with row number and reason",
+    "tests cover at least 8 distinct defects",
+    "non-Latin names survive a round trip."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "onboarding and migration engineers, data-integration teams, and ETL tools. The migration often decides whether a go-live succeeds.",
+  "prompts": {
+    "analyze": "Here are 20 sample rows from the customer’s CSV [paste]. List every data defect and ambiguity you see, and the questions I must ask the customer before deciding how to treat each.",
+    "solve": "Implement a Go CSV import with a dry-run mode, normalization rules for [fields], per-row error reporting and idempotent upserts keyed on [key]. Add tests for each defect type.",
+    "review": "Review my importer and tests: [paste]. What happens with a 1M-row file, a truncated file, a re-run after partial failure, or a name with non-Latin characters?"
+  },
+  "sources": "the Go encoding/csv and golang.org/x/text docs (pkg.go.dev); Falsehoods Programmers Believe About Names by Patrick McKenzie; Data Pipelines Pocket Reference by James Densmore; W3C Internationalization guidance on names and dates (w3.org).",
+  "output": "a sample import report and the CLI binary in GitHub Releases.",
+  "badge": "Data Wrangler.",
+  "milestone": "I built a CSV importer that flags bad rows and avoids duplicates on repeat imports."
+}

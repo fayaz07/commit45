@@ -1,0 +1,25 @@
+{
+  "title": "Authentication",
+  "goal": "staff can log in; anonymous users can’t reach staff endpoints.",
+  "prerequisites": "Day 10.",
+  "learn": "authentication vs authorization; password hashing with a vetted library, never your own crypto; sessions vs tokens; cookie flags (HttpOnly, Secure, SameSite); CSRF basics.",
+  "build": "a users table; register, login and logout; hash with argon2id or bcrypt from golang.org/x/crypto; a server-side session or short-lived signed token, with a written trade-off note; cookie flags; auth middleware; a rate-limited login. Write your own threat list first, AI-off.",
+  "why_it_matters": "one auth mistake can expose every customer. Mature libraries and boring patterns beat clever ones.",
+  "checks": [
+    "protected routes return 401 without a session",
+    "a test proves stored passwords are hashes",
+    "a test checks the cookie flags",
+    "the login limiter returns 429 after repeated attempts."
+  ],
+  "complexity": "4/5.",
+  "in_industry": "security reviews, penetration tests and SSO integrations. Many companies use an identity provider instead of building login themselves, but you still need to understand how it works.",
+  "prompts": {
+    "analyze": "List the attack scenarios against a login system for a small SaaS (credential stuffing, session theft, CSRF, user enumeration). For each, say which of my planned controls stops it and which doesn’t.",
+    "solve": "Implement login, logout and auth middleware in Go with argon2id (or bcrypt) hashing, secure cookie sessions and a login rate limiter. Explain each security decision and name the library docs I should check.",
+    "review": "Review this auth code: [paste]. Look for timing leaks, user enumeration, weak cookie flags, missing CSRF protection, session fixation and secrets in logs."
+  },
+  "sources": "the OWASP Cheat Sheet Series on authentication, session management and password storage (cheatsheetseries.owasp.org); the golang.org/x/crypto docs (pkg.go.dev); MDN on cookies and Set-Cookie.",
+  "output": "the auth tests as CI evidence and a short security-notes doc.",
+  "badge": "Gatekeeper.",
+  "milestone": "I protected staff endpoints and verified that anonymous requests get turned away."
+}
